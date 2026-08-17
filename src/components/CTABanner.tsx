@@ -1,6 +1,7 @@
 import { Section, Container, Reveal } from "./ui";
 import { CONTACT } from "../data/clients";
 import { ArrowUpRight, Mail, WhatsApp } from "./Icons";
+import ContactForm from "./ContactForm";
 
 export default function CTABanner() {
   return (
@@ -66,6 +67,7 @@ export default function CTABanner() {
                 WhatsApp Us
               </a>
             </div>
+            <ContactForm />
           </div>
         </Reveal>
       </Container>

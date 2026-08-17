@@ -1,5 +1,4 @@
 import { useEffect, useRef } from "react";
-import { cx } from "./ui";
 
 const HOLOGRAMS = [
   { label: "SEO Optimization", icon: "🔍", top: "10%", left: "15%", delay: "0s", depth: 0.15 },
