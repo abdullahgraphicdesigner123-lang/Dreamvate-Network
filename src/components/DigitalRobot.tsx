@@ -62,7 +62,8 @@ export default function DigitalRobot() {
   return (
     <div 
       ref={containerRef}
-      className="pointer-events-none absolute inset-y-0 right-0 z-0 hidden w-[50%] items-center justify-center lg:flex overflow-visible"
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-y-0 right-0 z-0 hidden w-[44%] items-center justify-center lg:flex overflow-visible"
     >
       
       {/* Deep Glowing Auras */}
@@ -71,13 +72,13 @@ export default function DigitalRobot() {
       
       {/* Robot Core */}
       <div 
-        className="relative h-full w-full max-h-[600px] max-w-[600px] flex items-center justify-center"
+        className="relative h-full w-full max-h-[480px] max-w-[480px] flex items-center justify-center"
         style={{ transform: `translate3d(calc(var(--px, 0px) * 1.5), calc(var(--py, 0px) * 1.5), 0)` } as any}
       >
         <div className="float-bob w-full h-full" style={{ "--bob-speed": "7s" } as any}>
           <img
             src="/robot-transparent.png"
-            alt="Premium AI Digital Marketing Robot"
+            alt=""
             className="h-full w-full object-contain drop-shadow-[0_20px_50px_rgba(38,115,239,0.3)]"
             fetchPriority="high"
             decoding="async"

@@ -47,14 +47,14 @@ export default function CTABanner() {
               </span>
             </h2>
             <p className="relative mx-auto mt-6 max-w-xl text-[15px] leading-relaxed text-mist sm:text-base">
-              Let's turn your next idea into a brand people remember. One call is all it
-              takes to get the conversation started.
+              Let's turn your next idea into a brand people remember. Tell us what you
+              have in mind using the form below, or contact us directly.
             </p>
 
             <div className="relative mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <a href={CONTACT.mailtoLink} className="btn-primary w-full px-8 py-4 text-[15px] sm:w-auto">
                 <Mail className="h-4.5 w-4.5" />
-                Start a Project
+                Email Us
                 <ArrowUpRight className="h-4 w-4" />
               </a>
               <a

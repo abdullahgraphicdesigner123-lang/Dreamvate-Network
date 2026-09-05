@@ -1,8 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Logo from "./Logo";
 import { cx } from "./ui";
 import { ArrowUpRight, Close } from "./Icons";
-import { CONTACT } from "../data/clients";
 
 const LINKS = [
   { label: "Work", href: "#work" },
@@ -15,6 +14,7 @@ const LINKS = [
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 28);
@@ -25,10 +25,20 @@ export default function Nav() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape" && open) {
+        setOpen(false);
+        menuButton.current?.focus();
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const closeOnDesktop = () => { if (desktop.matches) setOpen(false); };
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => desktop.removeEventListener("change", closeOnDesktop);
   }, []);
 
   return (
@@ -49,7 +59,7 @@ export default function Nav() {
             <a
               key={l.href}
               href={l.href}
-              className="trail-link text-[13.5px] font-medium text-mist transition-colors duration-300 hover:text-snow"
+              className="trail-link text-sm font-medium text-mist transition-colors duration-300 hover:text-snow"
             >
               {l.label}
             </a>
@@ -57,17 +67,18 @@ export default function Nav() {
         </div>
 
         <div className="flex items-center gap-2.5">
-          <a href={CONTACT.mailtoLink} className="btn-primary hidden px-5 py-2.5 text-[13.5px] sm:inline-flex">
+          <a href="#contact" className="btn-primary hidden px-5 py-2.5 text-sm sm:inline-flex">
             Start a Project
             <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
           <button
+            ref={menuButton}
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
-            className="glass flex h-10 w-10 items-center justify-center rounded-full text-snow transition-colors hover:border-blue-400/40 lg:hidden"
+            className="glass flex h-11 w-11 items-center justify-center rounded-full text-snow transition-colors hover:border-blue-400/40 lg:hidden"
           >
             {open ? (
               <Close className="h-4.5 w-4.5" />
@@ -83,6 +94,8 @@ export default function Nav() {
       {/* Mobile panel */}
       <div
         id="mobile-menu"
+        inert={!open}
+        aria-hidden={!open}
         className={cx(
           "mx-auto mt-2 max-w-6xl overflow-hidden rounded-3xl transition-all duration-500 lg:hidden",
           open ? "glass-nav-solid max-h-[420px] opacity-100" : "pointer-events-none max-h-0 opacity-0"
@@ -101,7 +114,7 @@ export default function Nav() {
             </a>
           ))}
           <a
-            href={CONTACT.mailtoLink}
+            href="#contact"
             onClick={() => setOpen(false)}
             className="btn-primary mt-2 px-5 py-3.5 text-sm"
           >
