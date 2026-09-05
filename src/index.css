@@ -8,7 +8,7 @@
   --color-blue-400: #4c93f7;
   --color-ice: #c9ddff;
   --color-snow: #f5f7fb;
-  --color-mist: #8b93a8;
+  --color-mist: #a4adc2;
 
   --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
@@ -19,6 +19,8 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 7rem;
+  color-scheme: dark;
 }
 
 body {
@@ -100,7 +102,6 @@ body {
     inset 0 1px 0 rgba(255, 255, 255, 0.05),
     0 20px 50px -20px rgba(3, 5, 12, 0.7);
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.4s ease, background 0.4s ease;
-  cursor: pointer;
   position: relative;
   overflow: hidden;
 }
@@ -166,7 +167,7 @@ body {
   justify-content: center;
   gap: 0.5rem;
   border-radius: 999px;
-  background: linear-gradient(135deg, #2673ef 0%, #4c93f7 100%);
+  background: linear-gradient(135deg, #205dcd 0%, #2866d6 100%);
   color: #f5f7fb;
   font-weight: 500;
   box-shadow:
@@ -420,4 +421,14 @@ body {
   z-index: 100;
   opacity: 0.04;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Respect motion preferences for decoration and interaction feedback. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .float-parallax { transform: none !important; }
 }

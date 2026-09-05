@@ -44,7 +44,7 @@ export default function App() {
   return (
     <>
       <a
-        href="#services"
+        href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-full focus:bg-blue-500 focus:px-5 focus:py-2.5 focus:text-sm focus:font-medium focus:text-white"
       >
         Skip to content
@@ -53,7 +53,7 @@ export default function App() {
       <AmbientBackground />
       <CursorGlow />
       <Nav />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <Hero />
         <ClientsMarquee />
         <Services />
